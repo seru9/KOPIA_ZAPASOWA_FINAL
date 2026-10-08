@@ -1,7 +1,7 @@
-# Interactive Backup Manager 📁🔄
+# Interactive Backup Manager
 A Linux-based system designed for managing interactive backups with real-time synchronization. The program automates the backup process, replacing time-consuming manual copying with a responsive, multi-processed background system.
 
-## 🚀 Key Features
+## Key Features
 
 * **Real-Time Monitoring**: Automatically tracks changes to files, subdirectories, and symbolic links in the source folder.
 * **Multi-Target Support**: Allows a single source directory to be backed up to multiple destination paths simultaneously.
@@ -9,7 +9,7 @@ A Linux-based system designed for managing interactive backups with real-time sy
 * **Symbolic Link Handling**: Smartly manages absolute symbolic links to ensure they point to the correct files within the backup structure.
 * **High Responsiveness**: Features a multi-process architecture where each target directory is handled by an independent subprocess, ensuring the UI remains active for new commands.
 
-## 💻 Interface & Commands
+## Interface & Commands
 
 Upon startup, the program displays available commands and waits for user input. Invalid commands trigger an error message but do not terminate the session.
 
@@ -21,7 +21,7 @@ Upon startup, the program displays available commands and waits for user input. 
 | `list` | Displays a summary of all active backup tasks. |
 | `exit` | Safely terminates the program and all child processes. |
 
-## ⚠️ Rules and Constraints
+## Rules and Constraints
 
 * **Directory Validation**: 
     * Prevents creating a backup of a directory inside itself to avoid infinite recursion.
@@ -31,7 +31,7 @@ Upon startup, the program displays available commands and waits for user input. 
 * **Process Safety**: Properly handles `SIGINT` and `SIGTERM` signals to ensure resources are released before shutdown.
 * **Implementation Note**: Developed strictly using system calls; use of the `system()` function is prohibited.
 
-## 🛠️ Technical Requirements
+## Technical Requirements
 
 * **OS**: Linux (required for `inotify` API).
 * **Core APIs**: `inotify` (init, add_watch, rm_watch) for change tracking and `realpath` for path comparison.
